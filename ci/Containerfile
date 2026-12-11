@@ -37,6 +37,8 @@ ENV DEBIAN_FRONTEND=noninteractive \
     UV_LINK_MODE=copy \
     PATH="/opt/odyssey-venv/bin:$PATH"
 
+# libatomic1 is required by the Node binary that pre-commit's nodeenv installs
+# for the markdownlint-cli2 hook (installed below, reused by the runtime stage).
 RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
     git \
     curl \
@@ -49,6 +51,7 @@ RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-reco
     yamllint \
     shellcheck \
     just \
+    libatomic1 \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=uv /usr/local/bin/uv /usr/local/bin/uvx /usr/local/bin/
@@ -89,6 +92,7 @@ RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-reco
     yamllint \
     shellcheck \
     just \
+    libatomic1 \
     && rm -rf /var/lib/apt/lists/*
 
 # markdownlint-cli2 (markdownlint gate) — npm tool, not on PyPI
