@@ -7,54 +7,49 @@
 #
 annotated-types==0.8.0
     # via pydantic
-anyio==4.14.2
+anyio==4.16.0
     # via
-    #   httpx
+    #   httpx2
     #   jupyter-server
-appnope==0.1.4 ; sys_platform == 'darwin'
+appnope==1.0.0 ; sys_platform == 'darwin'
     # via ipykernel
 argon2-cffi==25.1.0
     # via jupyter-server
-argon2-cffi-bindings==25.1.0
+argon2-cffi-bindings==26.2.0
     # via argon2-cffi
 arrow==1.4.0
     # via isoduration
-ast-serialize==0.8.0
+ast-serialize==0.13.1
     # via mypy
 asttokens==3.0.2
     # via stack-data
-async-lru==2.3.0
+async-lru==2.5.0
     # via jupyterlab
 attrs==26.1.0
     # via
     #   jsonschema
     #   referencing
-authlib==1.7.2
+authlib==1.10.0b3
     # via odyssey
-babel==2.18.0
+babel==2.19.0
     # via
     #   jupyterlab-server
     #   mkdocs-material
-backrefs==7.0
+backrefs==8.3.1
     # via mkdocs-material
 bandit==1.9.4
 beautifulsoup4==4.15.0
-    # via nbconvert
-bleach==6.4.0
     # via nbconvert
 blinker==1.9.0
     # via flask
 boolean-py==5.0
     # via license-expression
-build==1.5.0
-cachecontrol==0.14.4
+build==1.6.1
+cachecontrol==0.15.0
     # via pip-audit
-certifi==2026.7.22
-    # via
-    #   httpcore
-    #   httpx
-    #   requests
-cffi==2.1.0
+certifi==2026.11.20
+    # via requests
+cffi==2.1.1
     # via
     #   argon2-cffi-bindings
     #   cryptography
@@ -62,9 +57,9 @@ cffi==2.1.0
     #   pyzmq
 cfgv==3.5.0
     # via pre-commit
-charset-normalizer==3.4.9
+charset-normalizer==3.5.3
     # via requests
-click==8.4.2
+click==8.5.1
     # via
     #   flask
     #   mblack
@@ -74,7 +69,6 @@ colorama==0.4.6
     # via
     #   bandit
     #   build
-    #   click
     #   ipython
     #   mkdocs
     #   mkdocs-material
@@ -84,11 +78,11 @@ comm==0.2.3
     # via
     #   ipykernel
     #   ipywidgets
-contourpy==1.3.3
+contourpy==1.4.0
     # via matplotlib
-coverage==7.15.2
+coverage==7.18.0
     # via pytest-cov
-cryptography==50.0.0
+cryptography==51.0.1
     # via
     #   authlib
     #   joserfc
@@ -96,73 +90,73 @@ cryptography==50.0.0
     #   pyjwt
 cycler==0.12.1
     # via matplotlib
-cyclonedx-python-lib==11.11.0
+cyclonedx-python-lib==11.14.0
     # via pip-audit
-debugpy==1.8.21
+debugpy==1.8.22
     # via ipykernel
-decorator==5.3.1
-    # via ipython
 defusedxml==0.7.1
     # via
     #   nbconvert
     #   odyssey
     #   py-serializable
-distlib==0.4.3
+distlib==0.4.5
     # via virtualenv
 execnet==2.1.2
     # via pytest-xdist
-executing==2.2.1
+executing==2.3.0
     # via stack-data
-fastjsonschema==2.21.2
+fastjsonschema==2.22.3
     # via nbformat
-filelock==3.32.0
+filelock==4.5.0
     # via
     #   cachecontrol
     #   python-discovery
     #   virtualenv
 flask==3.1.3
-fonttools==4.63.0
+fonttools==4.69.1
     # via matplotlib
-fqdn==1.5.1
+fqdn==1.6.0
     # via jsonschema
 ghp-import==2.1.0
     # via mkdocs
 gitdb==4.0.12
     # via gitpython
-gitpython==3.1.62
+gitpython==3.2.1
     # via odyssey
-h11==0.16.0
-    # via httpcore
-homericintelligence-hephaestus==0.10.3
+h11==0.16.0 ; sys_platform != 'emscripten'
+    # via httpcore2
+homericintelligence-hephaestus==0.13.3
     # via odyssey
-httpcore==1.0.9
-    # via httpx
-httpx==0.28.1
+httpcore2==2.18.1 ; sys_platform != 'emscripten'
+    # via httpx2
+httpx2==2.18.1
     # via jupyterlab
-identify==2.6.19
+httpx2-jsfetch==1.0 ; sys_platform == 'emscripten'
+    # via httpx2
+identify==2.6.20
     # via pre-commit
-idna==3.18
+idna==3.22
     # via
     #   anyio
-    #   httpx
+    #   httpx2
     #   jsonschema
     #   requests
-iniconfig==2.3.0
+iniconfig==2.3.1
     # via pytest
-ipykernel==7.3.0
+ipykernel==7.4.0
     # via jupyterlab
-ipython==9.15.0
+ipython==9.19.1
     # via
     #   ipykernel
     #   ipywidgets
-ipython-pygments-lexers==1.1.1
+ipython-pygments-lexers==1.2.0
     # via ipython
-ipywidgets==8.1.8
+ipywidgets==8.1.9
 isoduration==20.11.0
     # via jsonschema
 itsdangerous==2.2.0
     # via flask
-jedi==0.20.0
+jedi==0.20.2
     # via ipython
 jinja2==3.1.6
     # via
@@ -175,11 +169,11 @@ jinja2==3.1.6
     #   mkdocs-material
     #   nbconvert
     #   odyssey
-joserfc==1.7.4
+joserfc==1.8.0
     # via authlib
-json5==0.15.0
+json5==0.17.3
     # via jupyterlab-server
-jsonpointer==3.1.1
+jsonpointer==3.12
     # via jsonschema
 jsonschema==4.26.0
     # via
@@ -189,9 +183,9 @@ jsonschema==4.26.0
     #   odyssey
 jsonschema-specifications==2025.9.1
     # via jsonschema
-jupyter-builder==1.1.1
+jupyter-builder==1.3.1
     # via jupyterlab
-jupyter-client==8.9.1
+jupyter-client==8.10.0
     # via
     #   ipykernel
     #   jupyter-server
@@ -210,7 +204,7 @@ jupyter-events==0.12.1
     # via jupyter-server
 jupyter-lsp==2.3.1
     # via jupyterlab
-jupyter-server==2.21.1
+jupyter-server==2.21.2
     # via
     #   jupyter-lsp
     #   jupyterlab
@@ -218,36 +212,36 @@ jupyter-server==2.21.1
     #   notebook-shim
 jupyter-server-terminals==0.5.4
     # via jupyter-server
-jupyterlab==4.7.0a1
+jupyterlab==4.7.0rc1
 jupyterlab-pygments==0.3.0
     # via nbconvert
-jupyterlab-server==2.28.0
+jupyterlab-server==2.29.0
     # via jupyterlab
-jupyterlab-widgets==3.0.16
+jupyterlab-widgets==3.0.17
     # via ipywidgets
-kiwisolver==1.5.0
+kiwisolver==1.5.1
     # via matplotlib
 lark==1.3.1
     # via rfc3987-syntax
-librt==0.13.0 ; platform_python_implementation != 'PyPy'
+librt==0.17.0 ; platform_python_implementation != 'PyPy'
     # via mypy
 license-expression==30.4.4
     # via cyclonedx-python-lib
-markdown==3.10.2
+markdown==3.11.4
     # via
     #   mkdocs
     #   mkdocs-material
     #   pymdown-extensions
-markdown-it-py==4.2.0
+markdown-it-py==4.3.0
     # via rich
-markupsafe==3.0.3
+markupsafe==3.0.4
     # via
     #   flask
     #   jinja2
     #   mkdocs
     #   nbconvert
     #   werkzeug
-matplotlib==3.11.1
+matplotlib==3.11.2
     # via seaborn
 matplotlib-inline==0.2.2
     # via
@@ -260,7 +254,7 @@ mergedeep==1.3.4
     # via
     #   mkdocs
     #   mkdocs-get-deps
-mistune==3.3.4
+mistune==3.4.0
     # via
     #   nbconvert
     #   odyssey
@@ -268,41 +262,42 @@ mkdocs==1.6.1
     # via mkdocs-material
 mkdocs-get-deps==0.2.2
     # via mkdocs
-mkdocs-material==9.7.7
+mkdocs-material==9.8.2
 mkdocs-material-extensions==1.3.1
     # via mkdocs-material
     # via odyssey
     # via mojo
     # via mojo-compiler
     # via mojo
-msgpack==1.2.1
+msgpack==1.2.4
     # via cachecontrol
-mypy==2.3.0
-mypy-extensions==1.1.0
+mypy==2.4.1
+mypy-extensions==1.2.0
     # via
+    #   librt
     #   mblack
     #   mypy
 nbclient==0.11.0
     # via nbconvert
-nbconvert==7.17.1
+nbconvert==7.18.0
     # via
     #   jupyter-server
     #   odyssey
-nbformat==5.11.0
+nbformat==5.11.1
     # via
     #   jupyter-server
     #   nbclient
     #   nbconvert
     #   nbstripout
     #   odyssey
-nbstripout==0.9.1
-nest-asyncio2==1.7.2
+nbstripout==0.9.2
+nest-asyncio2==1.7.4
     # via ipykernel
-nodeenv==1.10.0
+nodeenv==1.12.0
     # via pre-commit
 notebook-shim==0.2.4
     # via jupyterlab
-numpy==2.5.1
+numpy==2.6.0rc1
     # via
     #   contourpy
     #   matplotlib
@@ -311,7 +306,7 @@ numpy==2.5.1
     #   seaborn
 packageurl-python==0.17.6
     # via cyclonedx-python-lib
-packaging==26.2
+packaging==26.4
     # via
     #   build
     #   homericintelligence-hephaestus
@@ -329,11 +324,11 @@ packaging==26.2
     #   virtualenv
 paginate==0.5.7
     # via mkdocs-material
-pandas==3.0.5
+pandas==3.1.2
     # via seaborn
 pandocfilters==1.5.1
     # via nbconvert
-parso==0.8.7
+parso==0.8.8
     # via jedi
 pathspec==1.1.1
     # via
@@ -342,61 +337,60 @@ pathspec==1.1.1
     #   mypy
 pexpect==4.9.0 ; sys_platform != 'emscripten' and sys_platform != 'win32'
     # via ipython
-pillow==12.3.0
+pillow==13.0.0
     # via matplotlib
-pip==26.2.1
+pip==26.3.1
     # via pip-api
-pip-api==0.0.34
+pip-api==0.0.35
     # via pip-audit
 pip-audit==2.10.1
 pip-licenses==5.5.5
     # via odyssey
 pip-requirements-parser==32.0.1
     # via pip-audit
-platformdirs==4.11.0
+platformdirs==4.14.10
     # via
     #   jupyter-core
     #   mblack
     #   mkdocs-get-deps
     #   pip-audit
     #   virtualenv
-pluggy==1.6.0
+pluggy==1.7.0
     # via
     #   pytest
     #   pytest-cov
-pre-commit==4.6.1
+    #   pytest-xdist
+pre-commit==4.7.0
 pre-commit-hooks==6.0.0
-prettytable==3.18.0
+prettytable==3.19.0
     # via
     #   odyssey
     #   pip-licenses
-prometheus-client==0.25.0
+prometheus-client==0.26.0
     # via jupyter-server
-prompt-toolkit==3.0.52
+prompt-toolkit==3.0.53
     # via ipython
-psutil==7.2.2
-    # via
-    #   ipykernel
-    #   ipython
+psutil==7.2.2 ; sys_platform != 'android' and sys_platform != 'cygwin' and sys_platform != 'emscripten'
+    # via ipython
 ptyprocess==0.7.0 ; os_name != 'nt' or (sys_platform != 'emscripten' and sys_platform != 'win32')
     # via
     #   pexpect
     #   terminado
-pure-eval==0.2.3
+pure-eval==0.2.4
     # via stack-data
-py-cpuinfo==9.0.0
+py-cpuinfo2==10.1.1
     # via pytest-benchmark
-py-serializable==2.1.0
+py-serializable==2.2.0
     # via cyclonedx-python-lib
-pycparser==3.0 ; implementation_name != 'PyPy'
+pycparser==3.12 ; implementation_name != 'PyPy'
     # via cffi
-pydantic==2.14.0b1
+pydantic==2.14.4
     # via odyssey
-pydantic-core==2.48.0
+pydantic-core==2.50.5
     # via pydantic
-pygithub==2.9.1
+pygithub==2.11.0
     # via odyssey
-pygments==2.20.0
+pygments==2.21.0
     # via
     #   ipython
     #   ipython-pygments-lexers
@@ -406,43 +400,43 @@ pygments==2.20.0
     #   rich
 pyjwt==2.15.1
     # via pygithub
-pymdown-extensions==11.0.1
+pymdown-extensions==13.1.2
     # via mkdocs-material
 pynacl==1.6.2
     # via pygithub
-pyparsing==3.3.2
+pyparsing==3.3.4rc1
     # via
     #   matplotlib
     #   pip-requirements-parser
-pyproject-hooks==1.2.0
+pyproject-hooks==1.3.3
     # via build
-pytest==9.1.1
+pytest==9.2.0
     # via
     #   pytest-benchmark
     #   pytest-cov
     #   pytest-timeout
     #   pytest-xdist
-pytest-benchmark==5.2.3
+pytest-benchmark==5.3.1
 pytest-cov==7.1.0
 pytest-timeout==2.4.0
-pytest-xdist==3.8.0
-python-dateutil==2.9.0.post0
+pytest-xdist==3.9.0
+python-dateutil==4.0.0
     # via
     #   arrow
     #   ghp-import
     #   jupyter-client
     #   matplotlib
     #   pandas
-python-discovery==1.6.1
+python-discovery==1.9.11
     # via virtualenv
-python-json-logger==4.1.0
+python-json-logger==4.3.0rc1
     # via jupyter-events
-pywinpty==3.0.5 ; os_name == 'nt'
+pywinpty==3.1.2 ; os_name == 'nt'
     # via
     #   jupyter-server
     #   jupyter-server-terminals
     #   terminado
-pyyaml==6.0.3
+pyyaml==6.0.4
     # via
     #   bandit
     #   homericintelligence-hephaestus
@@ -455,7 +449,7 @@ pyyaml==6.0.3
     #   pyyaml-env-tag
 pyyaml-env-tag==1.1
     # via mkdocs
-pyzmq==27.1.0
+pyzmq==27.3.0
     # via
     #   ipykernel
     #   jupyter-client
@@ -486,41 +480,37 @@ rich==15.0.0
     # via
     #   bandit
     #   pip-audit
-rpds-py==2026.6.3
+rpds-py==2026.9.1
     # via
     #   jsonschema
     #   referencing
 ruamel-yaml==0.19.1
     # via pre-commit-hooks
-ruff==0.16.2
+ruff==0.16.10
 seaborn==0.13.2
-send2trash==2.1.0
+send2trash==2.2.0
     # via jupyter-server
 six==1.17.0
-    # via
-    #   python-dateutil
-    #   rfc3339-validator
+    # via rfc3339-validator
 smmap==5.0.3
     # via gitdb
 sortedcontainers==2.4.0
     # via cyclonedx-python-lib
-soupsieve==2.9.1
+soupsieve==4.1.4
     # via beautifulsoup4
 stack-data==0.6.3
     # via ipython
-stevedore==5.9.0
+stevedore==5.10.0
     # via bandit
-terminado==0.18.1
+terminado==0.19.0
     # via
     #   jupyter-server
     #   jupyter-server-terminals
-tinycss2==1.5.1
-    # via bleach
-tomli==2.4.1
+tomli==2.5.0
     # via pip-audit
 tomli-w==1.2.0
     # via pip-audit
-tornado==6.5.10
+tornado==6.6.2
     # via
     #   ipykernel
     #   jupyter-client
@@ -528,9 +518,9 @@ tornado==6.5.10
     #   jupyterlab
     #   odyssey
     #   terminado
-tqdm==4.70.0
+tqdm==4.70.1
     # via odyssey
-traitlets==5.15.1
+traitlets==5.16.1
     # via
     #   ipykernel
     #   ipython
@@ -545,46 +535,48 @@ traitlets==5.15.1
     #   nbclient
     #   nbconvert
     #   nbformat
-types-pyyaml==6.0.12.20260724
+truststore==0.10.5 ; sys_platform != 'emscripten'
+    # via
+    #   httpcore2
+    #   httpx2
+turbohtml==1.16.5
+    # via nbconvert
+types-pyyaml==6.0.12.20261206
 typing-extensions==4.16.0
     # via
+    #   anyio
     #   beautifulsoup4
     #   jupyter-client
     #   mypy
     #   pydantic
     #   pydantic-core
-    #   pygithub
     #   typing-inspection
-typing-inspection==0.4.2
+typing-inspection==0.4.5
     # via pydantic
-tzdata==2026.3
+tzdata==2026.6
     # via
     #   arrow
-    #   homericintelligence-hephaestus
     #   pandas
+    #   python-dateutil
 uri-template==1.3.0
     # via jsonschema
 urllib3==2.8.0
     # via
     #   pygithub
     #   requests
-virtualenv==21.14.1
+virtualenv==21.17.3
     # via pre-commit
-watchdog==6.0.0
+watchdog==7.1.1
     # via mkdocs
-wcwidth==0.8.2
+wcwidth==0.9.6
     # via
     #   prettytable
     #   prompt-toolkit
 webcolors==25.10.0
     # via jsonschema
-webencodings==0.5.1
-    # via
-    #   bleach
-    #   tinycss2
-websocket-client==1.9.0
+websocket-client==1.9.2
     # via jupyter-server
-werkzeug==3.1.8
+werkzeug==3.1.9
     # via flask
-widgetsnbextension==4.0.15
+widgetsnbextension==4.0.16
     # via ipywidgets
