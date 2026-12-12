@@ -29,7 +29,7 @@ attrs==26.1.0
     # via
     #   jsonschema
     #   referencing
-authlib==1.7.2
+authlib==1.9.11
     # via odyssey
 babel==2.18.0
     # via
@@ -129,7 +129,7 @@ ghp-import==2.1.0
     # via mkdocs
 gitdb==4.0.12
     # via gitpython
-gitpython==3.1.62
+gitpython==3.2.1
     # via odyssey
 h11==0.16.0
     # via httpcore
@@ -175,8 +175,10 @@ jinja2==3.1.6
     #   mkdocs-material
     #   nbconvert
     #   odyssey
-joserfc==1.7.4
-    # via authlib
+joserfc==1.8.0
+    # via
+    #   authlib
+    #   odyssey
 json5==0.15.0
     # via jupyterlab-server
 jsonpointer==3.1.1
