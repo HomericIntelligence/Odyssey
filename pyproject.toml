@@ -52,12 +52,16 @@ dependencies = [
 
     # Transitive-dependency CVE floors (#5386). Not imported by project code;
     # the constraints force the resolver past known CVEs:
-    #   authlib    CVE-2026-41425
-    #   gitpython  CVE-2026-42215 / -42284 / -44244 / GHSA-mv93-w799-cj2w
+    #   authlib    CVE-2026-41425, PYSEC-2026-4354..4360, CVE-2026-96760 / -116672
+    #   gitpython  CVE-2026-42215 / -42284 / -44244 / GHSA-mv93-w799-cj2w,
+    #              CVE-2026-110855..110859 / -114145
+    #   joserfc    CVE-2026-119283 / -119284
     #   mistune    CVE-2026-33079 / -44897
-    "authlib>=1.6.11",
+    # Keep the authlib cap below 2 so the resolver cannot land on a 1.10 beta.
+    "authlib>=1.9.1,<1.10",
     "cryptography>=50.0.0",  # PYSEC-2026-3552 (#5386)
-    "gitpython>=3.1.59",
+    "gitpython>=3.2.1",
+    "joserfc>=1.7.6",
     "tornado>=6.5.8",
     "mistune>=3.3.4",
 ]
