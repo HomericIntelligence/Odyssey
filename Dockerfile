@@ -11,7 +11,7 @@
 # Pinned by version + digest. The digest was verified against the ghcr manifest
 # API (HTTP 200) before use — a wrong digest yields 'manifest unknown'. Bump the
 # tag AND re-resolve the digest together when upgrading uv.
-FROM ghcr.io/astral-sh/uv:0.12.21@sha256:a7aed3216253ee804de3e2d8afa5073baa1a177335345d43845cd4165e43b711 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f AS uv
 
 # ---------------------------
 # Stage 1: Base image with system deps
