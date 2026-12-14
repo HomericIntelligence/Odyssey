@@ -101,8 +101,19 @@ run_in_container() {
         mkdir -p "${HOME}/.cache/pixi"
         caches="-v ${HOME}/.cache/pixi:/home/ci/.cache/pixi:Z"
     fi
+    # Submodule checkouts store `.git` as a *file* holding a relative gitdir
+    # ("gitdir: ../../.git/modules/<name>"). Mounting only the work tree at
+    # /workspace leaves that path dangling outside the mount, so every git
+    # invocation inside the container dies with "fatal: not a git repository"
+    # (exit 128) — which breaks steps that enumerate tracked files.
+    local git_flags=""
+    if [ -f "${PROJECT_ROOT}/.git" ]; then
+        local real_gitdir
+        real_gitdir="$(cd "${PROJECT_ROOT}" && cd "$(git rev-parse --git-dir)" && pwd)"
+        git_flags="-v ${real_gitdir}:/gitdir:Z -e GIT_DIR=/gitdir -e GIT_WORK_TREE=/workspace"
+    fi
     # shellcheck disable=SC2086
-    "${CONTAINER_ENGINE}" run --rm --userns=keep-id:uid=1000,gid=1000 $caches \
+    "${CONTAINER_ENGINE}" run --rm --userns=keep-id:uid=1000,gid=1000 $caches $git_flags \
         -v "${PROJECT_ROOT}:/workspace:Z" -w /workspace \
         "${IMAGE}" bash -lc "$cmd"
 }

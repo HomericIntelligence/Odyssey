@@ -12,13 +12,13 @@ attrs==26.1.0
     # via
     #   jsonschema
     #   referencing
-authlib==1.7.2
+authlib==1.9.11
     # via odyssey
 beautifulsoup4==4.15.0
     # via nbconvert
 bleach==6.4.0
     # via nbconvert
-certifi==2026.7.22
+certifi==2026.11.20
     # via requests
 cffi==2.1.0 ; implementation_name == 'pypy' or platform_python_implementation != 'PyPy'
     # via
@@ -49,7 +49,7 @@ fastjsonschema==2.21.2
     # via nbformat
 gitdb==4.0.12
     # via gitpython
-gitpython==3.1.62
+gitpython==3.2.1
     # via odyssey
 homericintelligence-hephaestus==0.10.3
     # via odyssey
@@ -60,8 +60,10 @@ jinja2==3.1.6
     #   homericintelligence-hephaestus
     #   nbconvert
     #   odyssey
-joserfc==1.7.4
-    # via authlib
+joserfc==1.8.0
+    # via
+    #   authlib
+    #   odyssey
 jsonschema==4.26.0
     # via
     #   nbformat
@@ -104,7 +106,7 @@ nbformat==5.11.0
     #   odyssey
 numpy==2.5.1
     # via odyssey
-packaging==26.2
+packaging==26.4
     # via
     #   homericintelligence-hephaestus
     #   nbconvert
@@ -158,11 +160,11 @@ six==1.17.0
     # via python-dateutil
 smmap==5.0.3
     # via gitdb
-soupsieve==2.9.1
+soupsieve==4.1.4
     # via beautifulsoup4
 tinycss2==1.5.1
     # via bleach
-tornado==6.5.10
+tornado==6.6.2
     # via
     #   jupyter-client
     #   odyssey
