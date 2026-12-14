@@ -21,6 +21,15 @@ runs:
       shell: bash
       run: bash scripts/ci/ensure-podman-runtime.sh
 
+    # Ubuntu 26.04's pasta AppArmor profile denies the SIGTERM podman sends when
+    # it tears down the rootless netns, so `compose up` fails on Recreate with
+    # "rootless netns: kill network process: permission denied". This is the one
+    # bootstrap step that needs root; it verifies the repair with the command
+    # that fails while the denial is active.
+    - name: Allow podman to tear down the rootless netns
+      shell: bash
+      run: bash scripts/ci/ensure-pasta-podman-signal.sh
+
     - name: Cache container image tar
       uses: actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306  # v5
       with:
