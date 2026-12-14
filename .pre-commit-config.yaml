@@ -1,6 +1,17 @@
 # Pre-commit hooks for ML Odyssey
 # See https://pre-commit.com for more information
 
+# Pin the Node runtime for `language: node` hooks (markdownlint-cli2).
+# pre-commit drives nodeenv with `--node=latest`, and nodejs.org/dist now
+# advertises a 27.0.0-alpha prerelease as the newest entry. nodeenv 1.10.0
+# (pulled in by pre-commit and frozen in uv.lock) cannot parse a prerelease
+# patch component and aborts hook installation with
+# `ValueError: invalid literal for int() with base 10: '0-alpha'`, which fails
+# `pre-commit install-hooks` in ci/Containerfile.
+# Pinning an exact LTS release keeps hook environments reproducible.
+default_language_version:
+  node: "26.15.0"  # LTS "Lithium"
+
 repos:
   # Silent-failure guard (ports HomericIntelligence/Odysseus#280):
   # rejects `|| true` in shell/YAML/Dockerfile/justfile/HCL and
