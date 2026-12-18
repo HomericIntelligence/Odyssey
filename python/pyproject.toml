@@ -13,7 +13,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "odyssey"
-version = "0.2.0"
+version = "0.3.0"
 description = "Odyssey: ML Odyssey shared library bundled as a Mojo .mojopkg. Use odyssey.import_dir() to get the path to feed `mojo run -I`."
 license = { text = "BSD-3-Clause" }
 authors = [
