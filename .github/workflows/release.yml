@@ -200,7 +200,7 @@ jobs:
           PY
           just wheel
           wheel_file=$(ls dist/odyssey-*.whl | head -n 1)
-          wheel tags --platform-tag manylinux_2_39_x86_64 --python-tag py3 --abi-tag none "$wheel_file"
+          wheel tags --remove --platform-tag manylinux_2_39_x86_64 --python-tag py3 --abi-tag none "$wheel_file"
           ls -la dist/odyssey-*.whl
 
       - name: Validate and smoke-install Linux x86-64 wheel
