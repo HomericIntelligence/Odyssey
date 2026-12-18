@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "repository": "HomericIntelligence/Odyssey",
+  "description": "Odyssey source archive packaging validation on Linux x86-64 (native .mojopkg/conda/wheel/container release retained in release.yml)",
+  "version": {
+    "tag_pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+$",
+    "sources": [
+      {
+        "type": "toml",
+        "path": "pyproject.toml",
+        "key": "project.version"
+      },
+      {
+        "type": "toml",
+        "path": "python/pyproject.toml",
+        "key": "project.version"
+      },
+      {
+        "type": "regex",
+        "path": "VERSION",
+        "pattern": "(?m)^([0-9]+\\.[0-9]+\\.[0-9]+)$"
+      },
+      {
+        "type": "regex",
+        "path": "mojo.toml",
+        "pattern": "(?m)^version\\s*=\\s*\"([^\"]+)\""
+      }
+    ]
+  },
+  "notes": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "name": "source-archive",
+      "profile": "bundle",
+      "runner": "ubuntu-24.04",
+      "timeout_minutes": 10,
+      "build": "set -euo pipefail; mkdir -p dist; git archive --format=tar.gz --prefix=\"odyssey-${RELEASE_VERSION}/\" -o \"dist/odyssey-${RELEASE_VERSION}-source.tar.gz\" HEAD",
+      "smoke": "set -euo pipefail; tmp=$(mktemp -d); trap 'rm -rf \"$tmp\"' EXIT; tar -xzf \"dist/odyssey-${RELEASE_VERSION}-source.tar.gz\" -C \"$tmp\"; test -s \"$tmp/odyssey-${RELEASE_VERSION}/pyproject.toml\"; test -s \"$tmp/odyssey-${RELEASE_VERSION}/Dockerfile.ci\"; test -s \"$tmp/odyssey-${RELEASE_VERSION}/python/odyssey/__init__.py\"",
+      "artifacts": [
+        "dist/odyssey-*-source.tar.gz"
+      ],
+      "sbom": false,
+      "publish": [
+        "github"
+      ]
+    }
+  ]
+}

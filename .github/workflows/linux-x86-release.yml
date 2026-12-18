@@ -1,0 +1,32 @@
+name: Linux x86-64 Packaging Dry-Run
+
+# Odyssey's tag release remains release.yml: it builds the native Mojo package,
+# conda package, platform-tagged wheel, and container image in the Mojo dev
+# container. This caller validates the shared Proteus packaging contract and
+# source-archive packaging on PR/main with publish disabled.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+concurrency:
+  group: linux-x86-package-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  package-linux-x86:
+    name: package-linux-x86
+    permissions:
+      contents: write
+      packages: write
+      id-token: write
+      attestations: write
+    uses: HomericIntelligence/Proteus/.github/workflows/linux-x86-release.yml@5a8904c73b3ae75d90ab9a8d75fd7aeb33dba210  # Proteus 5a8904c
+    with:
+      tooling_ref: 5a8904c73b3ae75d90ab9a8d75fd7aeb33dba210
+      config_path: .release/linux-x86.json
+      publish: false
