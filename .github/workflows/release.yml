@@ -216,6 +216,17 @@ jobs:
           python3 -m pip install --no-deps --target /tmp/odyssey-wheel-smoke "$wheel_file"
           PYTHONPATH=/tmp/odyssey-wheel-smoke python3 -c "import odyssey, pathlib; assert pathlib.Path(odyssey.mojopkg_path()).is_file(); print('wheel import OK:', odyssey.__version__)"
 
+      - name: Build source archive
+        env:
+          VERSION: ${{ needs.validate-version.outputs.version }}
+        run: |
+          set -euo pipefail
+          version="${VERSION#v}"
+          mkdir -p dist
+          git archive --format=tar.gz --prefix="odyssey-${version}/" \
+            -o "dist/odyssey-${version}-source.tar.gz" HEAD
+          ls -la "dist/odyssey-${version}-source.tar.gz"
+
       - name: Generate checksums
         run: |
           echo "Generating SHA256 checksums..."
