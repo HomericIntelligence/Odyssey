@@ -423,10 +423,15 @@ jobs:
           podman push "ghcr.io/$IMAGE_NAME:$VERSION"
           podman push "ghcr.io/$IMAGE_NAME:latest"
 
+      - name: Export release image for SBOM
+        env:
+          VERSION: ${{ needs.validate-version.outputs.version }}
+        run: podman save --format docker-archive -o /tmp/odyssey-image.tar "ghcr.io/$IMAGE_NAME:$VERSION"
+
       - name: Generate SBOM
         uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56  # v0.24.4
         with:
-          image: ghcr.io/${{ env.IMAGE_NAME }}:${{ needs.validate-version.outputs.version }}
+          image: docker-archive:/tmp/odyssey-image.tar
           artifact-name: sbom.spdx.json
           output-file: sbom.spdx.json
 
@@ -465,6 +470,7 @@ jobs:
           fi
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
 
       - name: Check release status
         run: |
