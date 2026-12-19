@@ -50,9 +50,7 @@ def read_python_pyproject_version() -> str:
         re.DOTALL | re.MULTILINE,
     )
     if not match:
-        raise ValueError(
-            f"Could not find [project] version in {PYTHON_PYPROJECT_TOML}"
-        )
+        raise ValueError(f"Could not find [project] version in {PYTHON_PYPROJECT_TOML}")
     return match.group(1)
 
 
