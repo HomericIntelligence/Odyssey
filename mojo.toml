@@ -1,6 +1,6 @@
 [package]
 name = "odyssey"
-version = "0.3.0"
+version = "0.3.1"
 description = "Mojo-based AI research platform for reproducing classic research papers"
 authors = ["ML Odyssey Contributors"]
 license = "BSD-3-Clause"
