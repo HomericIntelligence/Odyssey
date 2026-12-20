@@ -379,7 +379,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
-      contents: read
+      contents: write
       packages: write
 
     env:
@@ -434,6 +434,7 @@ jobs:
           image: docker-archive:/tmp/odyssey-image.tar
           artifact-name: sbom.spdx.json
           output-file: sbom.spdx.json
+          upload-release-assets: false
 
       - name: Upload SBOM to release
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3  # v2
