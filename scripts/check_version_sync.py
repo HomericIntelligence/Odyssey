@@ -23,6 +23,7 @@ REPO_ROOT = Path(__file__).parent.parent
 
 VERSION_FILE = REPO_ROOT / "VERSION"
 PYPROJECT_TOML = REPO_ROOT / "pyproject.toml"
+PYTHON_PYPROJECT_TOML = REPO_ROOT / "python" / "pyproject.toml"
 MOJO_TOML = REPO_ROOT / "mojo.toml"
 
 
@@ -37,6 +38,19 @@ def read_pyproject_version() -> str:
     )
     if not match:
         raise ValueError(f"Could not find [project] version in {PYPROJECT_TOML}")
+    return match.group(1)
+
+
+def read_python_pyproject_version() -> str:
+    """Read version from python/pyproject.toml (used to build the wheel)."""
+    text = PYTHON_PYPROJECT_TOML.read_text()
+    match = re.search(
+        r"^\[project\].*?^version\s*=\s*[\"']([^\"']+)[\"']",
+        text,
+        re.DOTALL | re.MULTILINE,
+    )
+    if not match:
+        raise ValueError(f"Could not find [project] version in {PYTHON_PYPROJECT_TOML}")
     return match.group(1)
 
 
@@ -61,6 +75,7 @@ def check_sync() -> int:
     checks = [
         ("mojo.toml", read_mojo_version),
         ("VERSION", read_version_file),
+        ("python/pyproject.toml", read_python_pyproject_version),
     ]
 
     drift = False
