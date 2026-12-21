@@ -142,9 +142,9 @@ jobs:
       - name: Install build dependencies
         run: |
           python -m pip install --upgrade pip
-          # twine validates wheels post-build; the wheel itself is produced
-          # by `just wheel` via the pixi-managed env inside the container.
-          pip install twine
+          # twine validates wheels post-build and `wheel tags` sets the real
+          # Linux x86-64 platform tag on the wheel that bundles odyssey.mojopkg.
+          pip install twine wheel
 
       - name: Build Mojo .mojopkg
         # Builds build/release/odyssey.mojopkg via `just package-release`
@@ -179,18 +179,53 @@ jobs:
           ls -la dist/*.conda 2>&1 || echo "⚠️  no .conda produced — check build/recipe/"
 
       - name: Build Python wheel
-        # Produces dist/odyssey-<version>-py3-none-any.whl — pure-Python
-        # wheel that bundles odyssey.mojopkg as package data so consumers
-        # can `pip install odyssey` and feed `odyssey.import_dir()`
-        # to `mojo run -I`. (Requires PR #5416 merged for the `just wheel`
-        # recipe to exist.)
+        # Produces a wheel that bundles odyssey.mojopkg as package data. The
+        # wrapper is Python-only, but the bundled Mojo package is native
+        # Linux x86-64 content, so the wheel must carry a platform tag rather
+        # than py3-none-any. Sync the wheel version from the release tag first.
+        env:
+          VERSION: ${{ needs.validate-version.outputs.version }}
         run: |
+          set -euo pipefail
           echo "Building Python wheel…"
+          python3 - <<'PY'
+          import os, pathlib, re
+          version = os.environ["VERSION"].lstrip("v")
+          path = pathlib.Path("python/pyproject.toml")
+          text = path.read_text(encoding="utf-8")
+          updated, count = re.subn(r'(?m)^version = "[^"]+"', f'version = "{version}"', text, count=1)
+          if count != 1:
+              raise SystemExit("could not update python/pyproject.toml version")
+          path.write_text(updated, encoding="utf-8")
+          PY
           just wheel
+          wheel_file=$(ls dist/odyssey-*.whl | head -n 1)
+          wheel tags --remove --platform-tag manylinux_2_39_x86_64 --python-tag py3 --abi-tag none "$wheel_file"
           ls -la dist/odyssey-*.whl
 
-      - name: Validate wheel with twine
-        run: twine check dist/odyssey-*.whl
+      - name: Validate and smoke-install Linux x86-64 wheel
+        run: |
+          set -euo pipefail
+          twine check dist/odyssey-*.whl
+          wheel_file=$(ls dist/odyssey-*.whl | head -n 1)
+          case "$wheel_file" in
+            *-py3-none-manylinux_2_39_x86_64.whl) ;;
+            *) echo "::error::wheel is not tagged for Linux x86-64: $wheel_file"; exit 1 ;;
+          esac
+          rm -rf /tmp/odyssey-wheel-smoke
+          python3 -m pip install --no-deps --target /tmp/odyssey-wheel-smoke "$wheel_file"
+          PYTHONPATH=/tmp/odyssey-wheel-smoke python3 -c "import odyssey, pathlib; assert pathlib.Path(odyssey.mojopkg_path()).is_file(); print('wheel import OK:', odyssey.__version__)"
+
+      - name: Build source archive
+        env:
+          VERSION: ${{ needs.validate-version.outputs.version }}
+        run: |
+          set -euo pipefail
+          version="${VERSION#v}"
+          mkdir -p dist
+          git archive --format=tar.gz --prefix="odyssey-${version}/" \
+            -o "dist/odyssey-${version}-source.tar.gz" HEAD
+          ls -la "dist/odyssey-${version}-source.tar.gz"
 
       - name: Generate checksums
         run: |
