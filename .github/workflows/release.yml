@@ -382,7 +382,7 @@ jobs:
           tag_name: ${{ needs.validate-version.outputs.version }}
           name: ${{ needs.validate-version.outputs.version }}
           body_path: release-notes.md
-          draft: false
+          draft: true
           prerelease: ${{ needs.validate-version.outputs.is_prerelease }}
           files: |
             dist/*.mojopkg
@@ -400,7 +400,7 @@ jobs:
           VERSION="${{ needs.validate-version.outputs.version }}"
           RELEASE_URL="${{ github.server_url }}/${{ github.repository }}/releases/tag/$VERSION"
 
-          echo "✅ Release created successfully!"
+          echo "✅ Draft release created successfully!"
           echo "Release URL: $RELEASE_URL"
           echo ""
           echo "Release includes:"
@@ -481,10 +481,29 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   # ============================================================================
+  # Publish Draft Release
+  # ============================================================================
+  publish-release:
+    name: Publish release
+    needs: [validate-version, create-release, publish-container]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+
+    steps:
+      - name: Publish draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.validate-version.outputs.version }}
+        run: gh release edit "$VERSION" --draft=false
+
+  # ============================================================================
   # Post-Release Validation
   # ============================================================================
   validate-release:
-    needs: [validate-version, create-release, publish-container]
+    needs: [validate-version, create-release, publish-container, publish-release]
     runs-on: ubuntu-latest
     if: always()
 
@@ -516,7 +535,7 @@ jobs:
           echo "**Pre-release**: ${{ needs.validate-version.outputs.is_prerelease }}" >> release-status.md
           echo "" >> release-status.md
 
-          if [ "${{ needs.create-release.result }}" = "success" ]; then
+          if [ "${{ needs.create-release.result }}" = "success" ] && [ "${{ needs.publish-release.result }}" = "success" ]; then
             echo "✅ **Release Status**: Published Successfully" >> release-status.md
           else
             echo "❌ **Release Status**: Failed" >> release-status.md
@@ -526,7 +545,7 @@ jobs:
 
       - name: Summary
         run: |
-          if [ "${{ needs.create-release.result }}" = "success" ]; then
+          if [ "${{ needs.create-release.result }}" = "success" ] && [ "${{ needs.publish-release.result }}" = "success" ]; then
             echo "✅ Release ${{ needs.validate-version.outputs.version }} completed successfully!"
             echo "View release: ${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ needs.validate-version.outputs.version }}"
           else
