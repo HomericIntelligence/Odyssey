@@ -25,7 +25,7 @@ jobs:
       packages: write
       id-token: write
       attestations: write
-    uses: HomericIntelligence/Proteus/.github/workflows/linux-x86-release.yml@5a8904c73b3ae75d90ab9a8d75fd7aeb33dba210  # Proteus 5a8904c
+    uses: HomericIntelligence/Proteus/.github/workflows/linux-x86-release.yml@db626cc3b2a4621bd0b8fc726bff527c14fa04c0  # Proteus 5a8904c
     with:
       tooling_ref: 5a8904c73b3ae75d90ab9a8d75fd7aeb33dba210
       config_path: .release/linux-x86.json
