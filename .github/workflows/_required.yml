@@ -317,7 +317,7 @@ jobs:
       # All checks run inside the CI container — the same image developers
       # use via `just ci-deps-version-sync`.
       - name: Setup uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           version: "0.12.0"
           enable-cache: true
@@ -372,7 +372,7 @@ jobs:
           fi
       - name: Setup pixi
         if: steps.detect.outputs.skip == 'false'
-        uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e  # v0.11.3
+        uses: prefix-dev/setup-pixi@d1af373bdf6d2a003fc7eb787cdc422fc85ab0aa  # v0.11.4
         with:
           # Must read lockfile v7 (written by local pixi 0.70.x); <=0.67 cannot.
           pixi-version: v0.70.2
